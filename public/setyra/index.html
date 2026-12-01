@@ -87,13 +87,13 @@
           <h1 data-i18n-html="title">Windows'u tek yerden kur<span>.</span></h1>
           <p class="lead" data-i18n="lead">Uygulamalar, sistem ayarları, servisler, güç planları ve temizlik tek pencerede. Setyra her değişiklikten önce yedek alır, istediğin an geri alırsın.</p>
           <div class="cta">
-            <a class="btn primary" href="/setyra/Setyra-0.14.17-Setup.exe" download>
+            <a class="btn primary" href="/setyra/Setyra-0.14.18-Setup.exe" download>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
               <span data-i18n="download">Tam sürümü indir</span>
             </a>
             <a class="btn ghost" href="https://apps.microsoft.com/detail/9NLT1JT7R800" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
           </div>
-          <p class="meta" data-i18n="meta">Sürüm 0.14.17 · x64 · 109 MB · Ücretsiz</p>
+          <p class="meta" data-i18n="meta">Sürüm 0.14.18 · x64 · 112 MB · Ücretsiz</p>
         </div>
         <div class="shot">
           <img src="/setyra/screen.webp" width="1420" height="860" alt="Setyra performans ekranı" data-i18n-alt="shotAlt" />
@@ -104,25 +104,28 @@
         <div class="card">
           <h2 data-i18n-html="fullTitle">Tam sürüm <small>bu sayfadan</small></h2>
           <ul>
-            <li data-i18n="f1">Sistem genelindeki (HKLM) Windows ayarları</li>
-            <li data-i18n="f2">Servis yönetimi ve önerilen servis ayarları</li>
-            <li data-i18n="f3">Güç planları, hazırda bekletme, hızlı başlatma</li>
-            <li data-i18n="f4">Telemetri görevleri, Bing araması, Recall ayarları</li>
-            <li data-i18n="f5">Windows ile başlatma ve yönetici olarak çalıştırma</li>
+            <li data-i18n="f1">Ayrıntılı sensörler: CPU/GPU sıcaklık, saat, güç, fan (PawnIO sürücüsüyle)</li>
+            <li data-i18n="f2">Sürücü güncelleme, yedekleme ve geri yükleme</li>
+            <li data-i18n="f3">Windows Update kontrolü: erteleme, otomatik yeniden başlatmayı kapatma</li>
+            <li data-i18n="f4">Copilot, Edge eklentileri, OneDrive ve sponsorlu uygulamaları kapatma</li>
+            <li data-i18n="f5">Tüm Windows hizmetleri (kritik olanlar korunur)</li>
+            <li data-i18n="f6">Derin temizlik: WinSxS, Windows Update ve Teslim İyileştirme önbelleği</li>
+            <li data-i18n="f7">Disk iyileştirme (TRIM/birleştirme) ve tek tıkla DNS (Cloudflare, Google, Quad9)</li>
+            <li data-i18n="f8">Güç planları, oyun için ağ önceliği, sistem genelindeki (HKLM) ayarlar</li>
           </ul>
         </div>
         <div class="card muted">
           <h2 data-i18n-html="storeTitle">Store sürümü <small>kısıtlı</small></h2>
           <ul>
             <li data-i18n="s1">Yalnızca kullanıcı (HKCU) ayarları</li>
-            <li data-i18n="s2">Temizlik, sensörler ve oyun merkezi</li>
+            <li data-i18n="s2">Temizlik, temel sensörler ve oyun merkezi</li>
             <li data-i18n="s3">Microsoft Store kuralları gereği yönetici izni yok</li>
           </ul>
         </div>
         <div class="card note-card">
           <h2 data-i18n="installTitle">Kurulum</h2>
           <p class="note" data-i18n="install1">Kurulum yönetici izni ister. Windows SmartScreen "Bilgisayarınız korundu" uyarısı gösterirse "Ek bilgi" ve ardından "Yine de çalıştır"a tıkla. Store sürümü yüklüyse ikisini aynı anda açma.</p>
-          <p class="note"><span data-i18n="hash">SHA-256:</span> <code>9ceb6dd1c7e50299613eb4c027533fc0af74a6b9dc948b156561e0a7cbb0feee</code></p>
+          <p class="note"><span data-i18n="hash">SHA-256:</span> <code>dcc9eefd07165604a5ba139fe340d76da92813ffa7b85e9a5265ee285772c20d</code></p>
         </div>
       </section>
     </main>
@@ -138,17 +141,20 @@
       title: "Set up Windows in one place<span>.</span>",
       lead: "Apps, system settings, services, power plans and cleanup in a single window. Setyra backs up before every change, so you can undo it any time.",
       download: "Download full version",
-      meta: "Version 0.14.17 · x64 · 109 MB · Free",
+      meta: "Version 0.14.18 · x64 · 112 MB · Free",
       shotAlt: "Setyra performance screen",
       fullTitle: "Full version <small>from this page</small>",
-      f1: "System-wide (HKLM) Windows settings",
-      f2: "Service management and recommended service settings",
-      f3: "Power plans, hibernation, fast startup",
-      f4: "Telemetry tasks, Bing search, Recall settings",
-      f5: "Start with Windows and run as administrator",
+      f1: "Detailed sensors: CPU/GPU temperature, clocks, power, fans (with the PawnIO driver)",
+      f2: "Driver updates, backup and restore",
+      f3: "Windows Update control: deferrals, no automatic restarts",
+      f4: "Turn off Copilot, Edge extras, OneDrive and sponsored apps",
+      f5: "Every Windows service (critical ones stay protected)",
+      f6: "Deep cleanup: WinSxS, Windows Update and Delivery Optimization caches",
+      f7: "Drive optimization (TRIM/defrag) and one-click DNS (Cloudflare, Google, Quad9)",
+      f8: "Power plans, gaming network priority, system-wide (HKLM) settings",
       storeTitle: "Store edition <small>limited</small>",
       s1: "Per-user (HKCU) settings only",
-      s2: "Cleanup, sensors and game center",
+      s2: "Cleanup, basic sensors and game center",
       s3: "No administrator rights, per Microsoft Store rules",
       installTitle: "Install",
       install1: "Setup asks for administrator rights. If Windows SmartScreen shows \"Windows protected your PC\", click \"More info\" and then \"Run anyway\". If the Store edition is installed, don't run both at the same time.",
