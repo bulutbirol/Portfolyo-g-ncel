@@ -35,25 +35,35 @@
   <div class="cards">
     <div class="card"><b id="visits">–</b><small>ziyaret</small></div>
     <div class="card"><b id="cv">–</b><small>CV indirme</small></div>
+    <div class="card"><b id="setyra">–</b><small>Setyra sayfa ziyareti</small></div>
+    <div class="card"><b id="setyra_dl">–</b><small>Setyra indirme</small></div>
   </div>
 
   <h2>Son 30 gün · ziyaret</h2>
   <div class="bars" id="bars" aria-hidden="true"></div>
-  <div class="axis"><span id="from"></span><span id="to"></span></div>
+  <div class="axis"><span class="from"></span><span class="to"></span></div>
+
+  <h2>Son 30 gün · Setyra sayfası</h2>
+  <div class="bars" id="bars-setyra" aria-hidden="true"></div>
+  <div class="axis"><span class="from"></span><span class="to"></span></div>
 
   <p class="foot">Sadece zaman ve olay türü tutuluyor: IP, çerez, cihaz bilgisi yok. <a href="/">Siteye dön</a></p>
 </main>
 <script>
 fetch("/api/track.php").then(function (r) { return r.json(); }).then(function (d) {
-  document.getElementById("visits").textContent = d.visits;
-  document.getElementById("cv").textContent = d.cv;
-  var days = Object.keys(d.days), max = Math.max.apply(null, days.map(function (k) { return d.days[k].visit; }).concat(1));
-  document.getElementById("bars").innerHTML = days.map(function (k) {
-    var v = d.days[k].visit;
-    return '<div class="bar' + (v ? "" : " zero") + '" title="' + k + ': ' + v + '" style="height:' + Math.max(v / max * 100, 2) + '%"></div>';
-  }).join("");
-  document.getElementById("from").textContent = days[0];
-  document.getElementById("to").textContent = days[days.length - 1];
+  ["visits", "cv", "setyra", "setyra_dl"].forEach(function (k) { document.getElementById(k).textContent = d[k] || 0; });
+  var days = Object.keys(d.days);
+  function bars(id, e) {
+    var max = Math.max.apply(null, days.map(function (k) { return d.days[k][e] || 0; }).concat(1));
+    document.getElementById(id).innerHTML = days.map(function (k) {
+      var v = d.days[k][e] || 0;
+      return '<div class="bar' + (v ? "" : " zero") + '" title="' + k + ': ' + v + '" style="height:' + Math.max(v / max * 100, 2) + '%"></div>';
+    }).join("");
+  }
+  bars("bars", "visit");
+  bars("bars-setyra", "setyra");
+  document.querySelectorAll(".from").forEach(function (n) { n.textContent = days[0]; });
+  document.querySelectorAll(".to").forEach(function (n) { n.textContent = days[days.length - 1]; });
 }).catch(function () {
   document.querySelector(".joke").textContent += " (Şu an rakamlara ulaşamadım, sonra tekrar dene.)";
 });
